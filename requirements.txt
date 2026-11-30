@@ -1,4 +1,4 @@
-flwr==1.13.1
+flwr[simulation]==1.13.1
 medmnist==3.0.2
 torch>=2.2,<3.0
 torchvision>=0.17,<1.0
