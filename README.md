@@ -68,6 +68,9 @@ python -m src.server --strategy fedavg --partition noniid
 
 # Federated non-IID with FedProx
 python -m src.server --strategy fedprox --partition noniid
+
+# Experimental loss-aware aggregation baseline
+python -m src.server --strategy lossaware --partition noniid
 ```
 
 The first run downloads PathMNIST. Results are printed to the terminal. Record the configuration, random seed, hardware, and output metrics for every run.
