@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FederatedVision AI | Interactive Demo</title>
+<style>
+:root{--bg:#07111f;--panel:#101f32;--panel2:#142840;--line:#29415b;--text:#eef6ff;--muted:#a8bdd2;--cyan:#54d6e8;--green:#69dfb1;--gold:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#163451 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Segoe UI,Arial}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.3px}.tag{border:1px solid #286c69;color:#91f1ce;padding:5px 11px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:42px 0 12px;letter-spacing:-1.5px}h1 span{color:var(--cyan)}.lead{max-width:720px;color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px}.card h3{margin:0 0 5px}.muted{color:var(--muted)}.metric{font-size:28px;font-weight:800;color:var(--cyan)}
+section{margin-top:22px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h2{font-size:22px;margin:0 0 12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}.control{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px}.control label{display:flex;justify-content:space-between;font-weight:650;margin-bottom:9px}input[type=range]{width:100%;accent-color:var(--cyan)}
+.result{background:#0a1828;border:1px solid #2b526c;border-radius:14px;padding:20px;margin-top:14px}.result strong{font-size:34px;color:var(--green)}.bar{height:12px;background:#26394d;border-radius:20px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b9bd5,var(--green));width:50%;border-radius:20px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}.node{padding:16px 10px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}.node small{display:block;color:var(--muted);font-weight:400;margin-top:6px}.arrow{text-align:center;color:var(--cyan);font-size:20px;align-self:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button, .btn{background:#19324b;color:var(--text);border:1px solid #35536e;padding:9px 13px;border-radius:9px;cursor:pointer}.tabs button.active,.btn.primary{background:#176477;border-color:#3bb7c6}.pane{display:none}.pane.active{display:block}.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#302817;color:#f8dfac;border-radius:6px;margin-top:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.grid,.controls{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.arrow{display:none}}
+</style>
+</head>
+<body><main>
+<div class="top"><div class="brand">🧬 FederatedVision AI</div><div class="tag">INTERACTIVE RESEARCH DEMO</div></div>
+<h1>Train together.<br><span>Keep data local.</span></h1>
+<p class="lead">A visual demonstration of federated learning for medical-image classification using the PathMNIST benchmark concept, PyTorch and Flower.</p>
+<div class="grid">
+<div class="card"><div class="muted">Learning approach</div><div class="metric">Federated</div><div class="muted">Distributed client training</div></div>
+<div class="card"><div class="muted">Aggregation baseline</div><div class="metric">FedAvg</div><div class="muted">Sample-weighted model updates</div></div>
+<div class="card"><div class="muted">Benchmark</div><div class="metric">PathMNIST</div><div class="muted">9 tissue classes · educational use</div></div>
+</div>
+<section class="card">
+<div class="sectionhead"><h2>Live FedAvg playground</h2><span class="tag">INTERACTIVE CALCULATION</span></div>
+<p class="muted">Change each client's sample count and example model parameter. The server calculates a sample-weighted average.</p>
+<div class="controls">
+<div class="control"><label>Client A samples <output id="na">100</output></label><input id="sa" type="range" min="10" max="500" step="10" value="100"><label>Client A parameter <output id="wa">0.80</output></label><input id="pa" type="range" min="-2" max="2" step=".05" value=".8"></div>
+<div class="control"><label>Client B samples <output id="nb">300</output></label><input id="sb" type="range" min="10" max="500" step="10" value="300"><label>Client B parameter <output id="wb">-0.20</output></label><input id="pb" type="range" min="-2" max="2" step=".05" value="-.2"></div>
+</div>
+<div class="result"><div class="muted">Aggregated global parameter</div><strong id="fed">0.050</strong><p id="formula" class="muted">((100 × 0.80) + (300 × -0.20)) ÷ 400</p><div class="muted">Client A contribution</div><div class="bar"><i id="bara"></i></div><div class="muted">Client B contribution</div><div class="bar"><i id="barb"></i></div><div class="muted" id="shares">Client A: 25% · Client B: 75%</div></div>
+<div class="notice">This is a mathematical illustration using toy parameter values—not trained PathMNIST weights, measured accuracy, or experimental results.</div>
+</section>
+<section class="card"><h2>How the system works</h2><div class="flow">
+<div class="node">PathMNIST data<small>Benchmark images</small></div><div class="node">Client devices<small>Local CNN training</small></div><div class="node">Flower server<small>FedAvg aggregation</small></div><div class="node">Global model<small>Held-out evaluation</small></div>
+</div><p class="muted">During federated training, clients send model updates rather than raw training images. This reduces the need to centralize data, but does not by itself guarantee privacy.</p></section>
+<section class="card"><h2>Research methods</h2><div class="tabs"><button class="active" data-tab="fedavg">FedAvg</button><button data-tab="fedprox">FedProx</button><button data-tab="non">Non-IID data</button><button data-tab="privacy">Privacy</button></div>
+<div class="pane active" id="fedavg"><b>Federated Averaging</b><p class="muted">Combines client model parameters weighted by the number of local training examples. It is the main baseline for this project.</p></div>
+<div class="pane" id="fedprox"><b>Federated Proximal</b><p class="muted">Adds a proximal term to local optimization to limit client drift when data distributions differ.</p></div>
+<div class="pane" id="non"><b>Non-IID client data</b><p class="muted">Clients may have different class proportions. This can make federated optimization harder and should be compared with IID partitions.</p></div>
+<div class="pane" id="privacy"><b>Privacy limitations</b><p class="muted">This prototype does not implement differential privacy or secure aggregation. Model updates can leak information; privacy protection requires additional mechanisms and evaluation.</p></div>
+</section>
+<section class="card"><h2>Experiment report</h2><p class="muted">Use this table to explain the planned evaluation. Enter actual measured values only after running training.</p>
+<table><thead><tr><th>Experiment</th><th>Data split</th><th>Status</th></tr></thead><tbody><tr><td>Centralized CNN</td><td>Centralized baseline</td><td>To be run</td></tr><tr><td>FedAvg</td><td>IID</td><td>To be run</td></tr><tr><td>FedAvg</td><td>Non-IID</td><td>To be run</td></tr><tr><td>FedProx</td><td>Non-IID</td><td>To be run</td></tr></tbody></table>
+<div class="notice">No accuracy, precision, recall, F1-score, or confusion matrix is claimed here because training has not been verified.</div>
+</section>
+<footer><b>Student project author: Bhargav Reddy</b><br>Educational research prototype only—not a clinical diagnostic tool. Built with the Flower federated-learning framework, PyTorch and MedMNIST. Respect upstream licenses and attribution.<br><br>References: <a href="https://github.com/adap/flower" target="_blank">Flower</a> · <a href="https://medmnist.com/" target="_blank">MedMNIST</a> · <a href="https://arxiv.org/abs/1602.05629" target="_blank">FedAvg paper</a> · <a href="https://arxiv.org/abs/1812.06127" target="_blank">FedProx paper</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){let a=+$('sa').value,b=+$('sb').value,x=+$('pa').value,y=+$('pb').value,t=a+b,z=(a*x+b*y)/t,ap=100*a/t,bp=100*b/t;
+$('na').value=a;$('nb').value=b;$('wa').value=x.toFixed(2);$('wb').value=y.toFixed(2);$('fed').textContent=z.toFixed(3);
+$('formula').textContent='(('+a+' × '+x.toFixed(2)+') + ('+b+' × '+y.toFixed(2)+')) ÷ '+t+' = '+z.toFixed(3);
+$('bara').style.width=ap+'%';$('barb').style.width=bp+'%';$('shares').textContent='Client A: '+ap.toFixed(1)+'% · Client B: '+bp.toFixed(1)+'%';}
+['sa','sb','pa','pb'].forEach(id=>$(id).addEventListener('input',calc));calc();
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));}));
+</script></body></html>
