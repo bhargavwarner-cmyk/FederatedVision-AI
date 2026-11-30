@@ -114,3 +114,16 @@ The **Live concept demo** page interactively demonstrates sample-weighted FedAvg
 **Student project author:** Bhargav Reddy.
 
 The project uses and builds with the open-source Flower framework, MedMNIST benchmark, PyTorch, and scikit-learn. Their upstream authors retain their respective copyrights and licenses; see the references and notices. Authorship of this student project does not transfer ownership of third-party software or datasets.
+
+## Windows dashboard quick start
+
+From PowerShell in the repository folder, run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\run_dashboard.ps1
+```
+
+The launcher reuses the existing `.venv`, checks the Streamlit/Pandas dashboard dependencies, checks the app syntax, and starts the dashboard at `http://localhost:8501`. It does not require importing scikit-learn just to display the dashboard. The separate training workflow still requires the full project dependencies.
+
+If Windows displays an Application Control policy message for a compiled Python extension (for example, scikit-learn's `_cyutility`), do not disable Windows security controls. Ask the device administrator to review the blocked file/policy. The Streamlit overview and FedAvg teaching playground do not import scikit-learn.
