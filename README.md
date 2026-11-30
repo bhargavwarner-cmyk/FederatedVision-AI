@@ -33,6 +33,7 @@ FederatedVision-AI/
 │   ├── strategy.py
 │   ├── server.py
 │   └── centralized.py
+├── app.py                  # Interactive demo dashboard
 ├── results/README.md
 ├── requirements.txt
 └── README.md
@@ -98,3 +99,18 @@ For a fair comparison:
 
 ## Attribution and licensing
 This repository contains an independent educational implementation. Flower, MedMNIST, PyTorch, and the referenced papers remain the property of their respective authors and are governed by their own licenses/terms. Check dataset terms before redistribution. A project license has intentionally not been selected yet; add one only after the repository owner chooses it.
+
+
+## Interactive demo dashboard
+Launch the dashboard from the repository root:
+
+```powershell
+streamlit run app.py
+```
+
+The **Live concept demo** page interactively demonstrates sample-weighted FedAvg using toy parameter values. It is a teaching visualization, **not** a PathMNIST training result. The **Experiment results** page accepts a CSV of measured results; it deliberately does not invent accuracy scores.
+
+## Project authorship
+**Student project author:** Bhargav Reddy.
+
+The project uses and builds with the open-source Flower framework, MedMNIST benchmark, PyTorch, and scikit-learn. Their upstream authors retain their respective copyrights and licenses; see the references and notices. Authorship of this student project does not transfer ownership of third-party software or datasets.
