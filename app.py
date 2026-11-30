@@ -10,7 +10,7 @@ import streamlit as st
 
 st.set_page_config(
     page_title="FederatedVision AI",
-    page_icon="🔷",
+    page_icon="logo.svg",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -57,7 +57,7 @@ footer { visibility:hidden; }
 </style>
 """, unsafe_allow_html=True)
 
-LOGO = """<svg viewBox="0 0 240 240" width="76" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1747bd"/><stop offset=".55" stop-color="#168fe8"/><stop offset="1" stop-color="#28d3df"/></linearGradient></defs><path d="M120 9 213 48v66c0 57-38 94-93 117-55-23-93-60-93-117V48z" fill="url(#lg)"/><path d="M120 24 199 57v56c0 47-30 79-79 101-49-22-79-54-79-101V57z" fill="#08275b" stroke="#bdeeff" stroke-width="4"/><g fill="none" stroke="#44d8f4" stroke-width="4"><path d="m52 82 27-23 41 13 41-13 27 23M79 59l15 39 26-26 26 26 15-39"/></g><path d="M43 127q77-72 154 0-77 72-154 0Z" fill="#effaff" stroke="#37c9ef" stroke-width="5"/><circle cx="120" cy="127" r="31" fill="#1475df"/><circle cx="120" cy="127" r="18" fill="#071e50"/><circle cx="131" cy="116" r="7" fill="#fff"/><path d="M120 160v36m-24-26v17m48-17v17" stroke="#d8f7ff" stroke-width="4" stroke-linecap="round"/></svg>"""
+LOGO = """<svg viewBox="0 0 240 240" width="58" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1747bd"/><stop offset=".55" stop-color="#168fe8"/><stop offset="1" stop-color="#28d3df"/></linearGradient></defs><path d="M120 9 213 48v66c0 57-38 94-93 117-55-23-93-60-93-117V48z" fill="url(#lg)"/><path d="M120 24 199 57v56c0 47-30 79-79 101-49-22-79-54-79-101V57z" fill="#08275b" stroke="#bdeeff" stroke-width="4"/><g fill="none" stroke="#44d8f4" stroke-width="4"><path d="m52 82 27-23 41 13 41-13 27 23M79 59l15 39 26-26 26 26 15-39"/></g><path d="M43 127q77-72 154 0-77 72-154 0Z" fill="#effaff" stroke="#37c9ef" stroke-width="5"/><circle cx="120" cy="127" r="31" fill="#1475df"/><circle cx="120" cy="127" r="18" fill="#071e50"/><circle cx="131" cy="116" r="7" fill="#fff"/><path d="M120 160v36m-24-26v17m48-17v17" stroke="#d8f7ff" stroke-width="4" stroke-linecap="round"/></svg>"""
 
 with st.sidebar:
     st.markdown(f'<div style="display:flex;align-items:center;gap:10px;padding:6px 0 18px">{LOGO}<div><div style="font:800 1.03rem Manrope;color:#183f77">FederatedVision</div><div style="font-size:.76rem;color:#7a91ae">AI research studio</div></div></div>', unsafe_allow_html=True)
